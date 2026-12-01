@@ -84,6 +84,22 @@ app.use((req, res, next) => {
   next();
 });
 
+// CORS: the front-end (GitHub Pages) and this API (Render) are different
+// origins, so the browser only lets fetch() read my responses if I say so.
+// TODO: once the front-end is live, replace "*" with the GitHub Pages origin,
+//       e.g. "https://nuckypuck.github.io", to allow only my own site.
+app.use((req, res, next) => {
+  res.set("Access-Control-Allow-Origin", "*");
+  res.set("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS");
+  res.set("Access-Control-Allow-Headers", "Content-Type");
+  res.set("Access-Control-Max-Age", "600"); // browser may reuse the preflight answer for 10 min
+
+  // Preflight: before a PUT, or a POST with a JSON body, the browser first sends
+  // an OPTIONS request asking "may I?". The headers above are the answer.
+  if (req.method === "OPTIONS") return res.sendStatus(204); // 204 = No Content
+  next();
+});
+
 // Parse JSON request bodies into req.body (needed by POST and PUT routes).
 app.use(express.json());
 
@@ -116,6 +132,14 @@ app.get("/", (req, res) => {
   res.json({ service: "after-school API", status: "ok" });
 });
 
+// GET /lessons - returns every lesson as a JSON array (in the order stored).
+// e.g. [{ "_id": "...", "topic": "Maths", "location": "Hendon", "price": 100, "space": 5, "image": "maths.svg" }, ...]
+// If the database call fails, Express 5 passes the error to the error handler (500).
+app.get("/lessons", async (req, res) => {
+  const lessons = await collections.lesson.find({}).toArray();
+  res.json(lessons);
+});
+
 // ---------------------------------------------------------------------------
 // 4. Fallback handlers (must come AFTER all routes)
 // ---------------------------------------------------------------------------
@@ -139,7 +163,7 @@ app.use((err, req, res, next) => {
     return sendError(res, err.status, err.message);
   }
 
-  // Anything else is a bug or an outage on our side.
+  // Anything else is a bug or an outage on my side.
   console.error("Unhandled error:", err);
   sendError(res, 500, "Internal server error");
 });
