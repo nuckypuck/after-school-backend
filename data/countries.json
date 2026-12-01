@@ -1,0 +1,1480 @@
+{
+  "source": "Google libphonenumber - resources/PhoneNumberMetadata.xml",
+  "sourceUrl": "https://raw.githubusercontent.com/google/libphonenumber/befcd5e5539f992e3919d3eb1061ee3b63896b09/resources/PhoneNumberMetadata.xml",
+  "licence": "Apache License 2.0 (see data/LICENSE-libphonenumber.txt)",
+  "changes": "Converted from XML to JSON and reduced to region, dial code, national prefix and general number pattern; non-geographic entries (001) removed.",
+  "generated": "2026-12-01T13:42:41.079Z",
+  "count": 245,
+  "countries": [
+    {
+      "region": "AC",
+      "dialCode": "247",
+      "nationalPrefix": null,
+      "pattern": "(?:[01589]\\d|[2-467])\\d{4}"
+    },
+    {
+      "region": "AD",
+      "dialCode": "376",
+      "nationalPrefix": null,
+      "pattern": "(?:1|6\\d)\\d{7}|[135-9]\\d{5}"
+    },
+    {
+      "region": "AE",
+      "dialCode": "971",
+      "nationalPrefix": "0",
+      "pattern": "(?:[4-7]\\d|9[0-689])\\d{7}|800\\d{2,9}|[2-4679]\\d{7}"
+    },
+    {
+      "region": "AF",
+      "dialCode": "93",
+      "nationalPrefix": "0",
+      "pattern": "[2-7]\\d{8}"
+    },
+    {
+      "region": "AG",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:268|[58]\\d\\d|900)\\d{7}"
+    },
+    {
+      "region": "AI",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:264|[58]\\d\\d|900)\\d{7}"
+    },
+    {
+      "region": "AL",
+      "dialCode": "355",
+      "nationalPrefix": "0",
+      "pattern": "(?:700\\d\\d|900)\\d{3}|8\\d{5,7}|(?:[2-5]|6\\d)\\d{7}"
+    },
+    {
+      "region": "AM",
+      "dialCode": "374",
+      "nationalPrefix": "0",
+      "pattern": "(?:[1-489]\\d|55|60|77)\\d{6}"
+    },
+    {
+      "region": "AO",
+      "dialCode": "244",
+      "nationalPrefix": null,
+      "pattern": "[29]\\d{8}"
+    },
+    {
+      "region": "AR",
+      "dialCode": "54",
+      "nationalPrefix": "0",
+      "pattern": "(?:11|[89]\\d\\d)\\d{8}|[2368]\\d{9}"
+    },
+    {
+      "region": "AS",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:[58]\\d\\d|684|900)\\d{7}"
+    },
+    {
+      "region": "AT",
+      "dialCode": "43",
+      "nationalPrefix": "0",
+      "pattern": "1\\d{3,12}|2\\d{6,12}|43(?:(?:0\\d|5[02-9])\\d{3,9}|2\\d{4,5}|[3467]\\d{4}|8\\d{4,6}|9\\d{4,7})|5\\d{4,12}|8\\d{7,12}|9\\d{8,12}|(?:[367]\\d|4[0-24-9])\\d{4,11}"
+    },
+    {
+      "region": "AU",
+      "dialCode": "61",
+      "nationalPrefix": "0",
+      "pattern": "1(?:[0-79]\\d{7}(?:\\d(?:\\d{2})?)?|8[0-24-9]\\d{7})|[2-478]\\d{8}|1\\d{4,7}"
+    },
+    {
+      "region": "AW",
+      "dialCode": "297",
+      "nationalPrefix": null,
+      "pattern": "(?:[25-79]\\d\\d|800)\\d{4}"
+    },
+    {
+      "region": "AX",
+      "dialCode": "358",
+      "nationalPrefix": "0",
+      "pattern": "2\\d{4,9}|35\\d{4,5}|(?:60\\d\\d|800)\\d{4,6}|7\\d{5,11}|(?:[14]\\d|3[0-46-9]|50)\\d{4,8}"
+    },
+    {
+      "region": "AZ",
+      "dialCode": "994",
+      "nationalPrefix": "0",
+      "pattern": "365\\d{6}|(?:[124579]\\d|60|88)\\d{7}"
+    },
+    {
+      "region": "BA",
+      "dialCode": "387",
+      "nationalPrefix": "0",
+      "pattern": "6\\d{8}|(?:[35689]\\d|49|70)\\d{6}"
+    },
+    {
+      "region": "BB",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:246|[58]\\d\\d|900)\\d{7}"
+    },
+    {
+      "region": "BD",
+      "dialCode": "880",
+      "nationalPrefix": "0",
+      "pattern": "[1-469]\\d{9}|8[0-79]\\d{7,8}|[2-79]\\d{8}|[2-9]\\d{7}|[3-9]\\d{6}|[57-9]\\d{5}"
+    },
+    {
+      "region": "BE",
+      "dialCode": "32",
+      "nationalPrefix": "0",
+      "pattern": "4\\d{8}|[1-9]\\d{7}"
+    },
+    {
+      "region": "BF",
+      "dialCode": "226",
+      "nationalPrefix": null,
+      "pattern": "[024-7]\\d{7}"
+    },
+    {
+      "region": "BG",
+      "dialCode": "359",
+      "nationalPrefix": "0",
+      "pattern": "00800\\d{7}|[2-7]\\d{6,7}|[89]\\d{6,8}|2\\d{5}"
+    },
+    {
+      "region": "BH",
+      "dialCode": "973",
+      "nationalPrefix": null,
+      "pattern": "[136-9]\\d{7}"
+    },
+    {
+      "region": "BI",
+      "dialCode": "257",
+      "nationalPrefix": null,
+      "pattern": "(?:[267]\\d|31)\\d{6}"
+    },
+    {
+      "region": "BJ",
+      "dialCode": "229",
+      "nationalPrefix": null,
+      "pattern": "01\\d{8}"
+    },
+    {
+      "region": "BL",
+      "dialCode": "590",
+      "nationalPrefix": "0",
+      "pattern": "7090\\d{5}|(?:[56]9|[89]\\d)\\d{7}"
+    },
+    {
+      "region": "BM",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:441|[58]\\d\\d|900)\\d{7}"
+    },
+    {
+      "region": "BN",
+      "dialCode": "673",
+      "nationalPrefix": null,
+      "pattern": "[2-578]\\d{6}"
+    },
+    {
+      "region": "BO",
+      "dialCode": "591",
+      "nationalPrefix": "0",
+      "pattern": "(?:[2-7]\\d\\d|8001)\\d{5}"
+    },
+    {
+      "region": "BQ",
+      "dialCode": "599",
+      "nationalPrefix": null,
+      "pattern": "(?:[34]1|7\\d)\\d{5}"
+    },
+    {
+      "region": "BR",
+      "dialCode": "55",
+      "nationalPrefix": "0",
+      "pattern": "[1-467]\\d{9,10}|55[0-46-9]\\d{8}|[34]\\d{7}|55\\d{7,8}|(?:5[0-46-9]|[89]\\d)\\d{7,9}"
+    },
+    {
+      "region": "BS",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:242|[58]\\d\\d|900)\\d{7}"
+    },
+    {
+      "region": "BT",
+      "dialCode": "975",
+      "nationalPrefix": null,
+      "pattern": "[178]\\d{7}|[2-8]\\d{6}"
+    },
+    {
+      "region": "BW",
+      "dialCode": "267",
+      "nationalPrefix": null,
+      "pattern": "90\\d{5}|(?:0800|[2-6]|(?:7|800)\\d)\\d{6}"
+    },
+    {
+      "region": "BY",
+      "dialCode": "375",
+      "nationalPrefix": "8",
+      "pattern": "(?:[12]\\d|33|44|902)\\d{7}|8(?:0[0-79]\\d{5,7}|[1-7]\\d{9})|8(?:1[0-489]|[5-79]\\d)\\d{7}|8[1-79]\\d{6,7}|8[0-79]\\d{5}|8\\d{5}"
+    },
+    {
+      "region": "BZ",
+      "dialCode": "501",
+      "nationalPrefix": null,
+      "pattern": "(?:0800\\d|[2-8])\\d{6}"
+    },
+    {
+      "region": "CA",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "[2-9]\\d{9}|3\\d{6}"
+    },
+    {
+      "region": "CC",
+      "dialCode": "61",
+      "nationalPrefix": "0",
+      "pattern": "1(?:[0-79]\\d{8}(?:\\d{2})?|8[0-24-9]\\d{7})|[148]\\d{8}|1\\d{5,7}"
+    },
+    {
+      "region": "CD",
+      "dialCode": "243",
+      "nationalPrefix": "0",
+      "pattern": "(?:(?:[189]|5\\d)\\d|2)\\d{7}|[1-68]\\d{6}"
+    },
+    {
+      "region": "CF",
+      "dialCode": "236",
+      "nationalPrefix": null,
+      "pattern": "8776\\d{4}|(?:[27]\\d|61)\\d{6}"
+    },
+    {
+      "region": "CG",
+      "dialCode": "242",
+      "nationalPrefix": null,
+      "pattern": "222\\d{6}|(?:0\\d|80)\\d{7}"
+    },
+    {
+      "region": "CH",
+      "dialCode": "41",
+      "nationalPrefix": "0",
+      "pattern": "8\\d{11}|[2-9]\\d{8}"
+    },
+    {
+      "region": "CI",
+      "dialCode": "225",
+      "nationalPrefix": null,
+      "pattern": "[02]\\d{9}"
+    },
+    {
+      "region": "CK",
+      "dialCode": "682",
+      "nationalPrefix": null,
+      "pattern": "[2-578]\\d{4}"
+    },
+    {
+      "region": "CL",
+      "dialCode": "56",
+      "nationalPrefix": null,
+      "pattern": "12300\\d{6}|6\\d{9,10}|[2-9]\\d{8}"
+    },
+    {
+      "region": "CM",
+      "dialCode": "237",
+      "nationalPrefix": null,
+      "pattern": "[26]\\d{8}|88\\d{6,7}"
+    },
+    {
+      "region": "CN",
+      "dialCode": "86",
+      "nationalPrefix": "0",
+      "pattern": "(?:(?:1[03-689]|2\\d)\\d\\d|6)\\d{8}|1\\d{10}|[126]\\d{6}(?:\\d(?:\\d{2})?)?|86\\d{5,6}|(?:[3-579]\\d|8[0-57-9])\\d{5,9}"
+    },
+    {
+      "region": "CO",
+      "dialCode": "57",
+      "nationalPrefix": "0",
+      "pattern": "(?:46|60\\d\\d)\\d{6}|(?:1\\d|[39])\\d{9}"
+    },
+    {
+      "region": "CR",
+      "dialCode": "506",
+      "nationalPrefix": null,
+      "pattern": "(?:8\\d|90)\\d{8}|(?:[24-8]\\d{3}|3005)\\d{4}"
+    },
+    {
+      "region": "CU",
+      "dialCode": "53",
+      "nationalPrefix": "0",
+      "pattern": "(?:[2-7]|8\\d\\d)\\d{7}|[2-47]\\d{6}|[34]\\d{5}"
+    },
+    {
+      "region": "CV",
+      "dialCode": "238",
+      "nationalPrefix": null,
+      "pattern": "(?:[2-59]\\d\\d|800)\\d{4}"
+    },
+    {
+      "region": "CW",
+      "dialCode": "599",
+      "nationalPrefix": null,
+      "pattern": "(?:[34]1|60|(?:7|9\\d)\\d)\\d{5}"
+    },
+    {
+      "region": "CX",
+      "dialCode": "61",
+      "nationalPrefix": "0",
+      "pattern": "1(?:[0-79]\\d{8}(?:\\d{2})?|8[0-24-9]\\d{7})|[148]\\d{8}|1\\d{5,7}"
+    },
+    {
+      "region": "CY",
+      "dialCode": "357",
+      "nationalPrefix": null,
+      "pattern": "(?:[279]\\d|[58]0)\\d{6}"
+    },
+    {
+      "region": "CZ",
+      "dialCode": "420",
+      "nationalPrefix": null,
+      "pattern": "(?:[2-578]\\d|60)\\d{7}|9\\d{8,11}"
+    },
+    {
+      "region": "DE",
+      "dialCode": "49",
+      "nationalPrefix": "0",
+      "pattern": "[2579]\\d{5,14}|49(?:[34]0|69|8\\d)\\d\\d?|49(?:37|49|60|7[089]|9\\d)\\d{1,3}|49(?:2[024-9]|3[2-689]|7[1-7])\\d{1,8}|(?:1|[368]\\d|4[0-8])\\d{3,13}|49(?:[015]\\d|2[13]|31|[46][1-8])\\d{1,9}"
+    },
+    {
+      "region": "DJ",
+      "dialCode": "253",
+      "nationalPrefix": null,
+      "pattern": "(?:2\\d|77)\\d{6}"
+    },
+    {
+      "region": "DK",
+      "dialCode": "45",
+      "nationalPrefix": null,
+      "pattern": "[2-9]\\d{7}"
+    },
+    {
+      "region": "DM",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:[58]\\d\\d|767|900)\\d{7}"
+    },
+    {
+      "region": "DO",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:[58]\\d\\d|900)\\d{7}"
+    },
+    {
+      "region": "DZ",
+      "dialCode": "213",
+      "nationalPrefix": "0",
+      "pattern": "(?:[1-4]|[5-79]\\d|80)\\d{7}"
+    },
+    {
+      "region": "EC",
+      "dialCode": "593",
+      "nationalPrefix": "0",
+      "pattern": "1\\d{9,10}|(?:[2-7]|9\\d)\\d{7}"
+    },
+    {
+      "region": "EE",
+      "dialCode": "372",
+      "nationalPrefix": null,
+      "pattern": "8\\d{9}|[4578]\\d{7}|(?:[3-8]\\d|90)\\d{5}"
+    },
+    {
+      "region": "EG",
+      "dialCode": "20",
+      "nationalPrefix": "0",
+      "pattern": "[189]\\d{8,9}|[24-6]\\d{8}|[135]\\d{7}"
+    },
+    {
+      "region": "EH",
+      "dialCode": "212",
+      "nationalPrefix": "0",
+      "pattern": "[5-8]\\d{8}"
+    },
+    {
+      "region": "ER",
+      "dialCode": "291",
+      "nationalPrefix": "0",
+      "pattern": "[178]\\d{6}"
+    },
+    {
+      "region": "ES",
+      "dialCode": "34",
+      "nationalPrefix": null,
+      "pattern": "400\\d{6}|(?:51|[6-9]\\d)\\d{7}"
+    },
+    {
+      "region": "ET",
+      "dialCode": "251",
+      "nationalPrefix": "0",
+      "pattern": "(?:11|[2-57-9]\\d)\\d{7}"
+    },
+    {
+      "region": "FI",
+      "dialCode": "358",
+      "nationalPrefix": "0",
+      "pattern": "[1-35689]\\d{4}|7\\d{10,11}|(?:[124-7]\\d|3[0-46-9])\\d{8}|[1-9]\\d{5,8}"
+    },
+    {
+      "region": "FJ",
+      "dialCode": "679",
+      "nationalPrefix": null,
+      "pattern": "45\\d{5}|(?:0800\\d|[235-9])\\d{6}"
+    },
+    {
+      "region": "FK",
+      "dialCode": "500",
+      "nationalPrefix": null,
+      "pattern": "[2-7]\\d{4}"
+    },
+    {
+      "region": "FM",
+      "dialCode": "691",
+      "nationalPrefix": null,
+      "pattern": "(?:[39]\\d\\d|820)\\d{4}"
+    },
+    {
+      "region": "FO",
+      "dialCode": "298",
+      "nationalPrefix": null,
+      "pattern": "[2-9]\\d{5}"
+    },
+    {
+      "region": "FR",
+      "dialCode": "33",
+      "nationalPrefix": "0",
+      "pattern": "[1-9]\\d{8}"
+    },
+    {
+      "region": "GA",
+      "dialCode": "241",
+      "nationalPrefix": null,
+      "pattern": "(?:[067]\\d|11)\\d{6}|[2-7]\\d{6}"
+    },
+    {
+      "region": "GB",
+      "dialCode": "44",
+      "nationalPrefix": "0",
+      "pattern": "[1-357-9]\\d{9}|[18]\\d{8}|8\\d{6}"
+    },
+    {
+      "region": "GD",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:473|[58]\\d\\d|900)\\d{7}"
+    },
+    {
+      "region": "GE",
+      "dialCode": "995",
+      "nationalPrefix": "0",
+      "pattern": "(?:[3-57]\\d\\d|800)\\d{6}"
+    },
+    {
+      "region": "GF",
+      "dialCode": "594",
+      "nationalPrefix": "0",
+      "pattern": "(?:694\\d|7093)\\d{5}|(?:59|[89]\\d)\\d{7}"
+    },
+    {
+      "region": "GG",
+      "dialCode": "44",
+      "nationalPrefix": "0",
+      "pattern": "(?:1481|[357-9]\\d{3})\\d{6}|8\\d{6}(?:\\d{2})?"
+    },
+    {
+      "region": "GH",
+      "dialCode": "233",
+      "nationalPrefix": "0",
+      "pattern": "[235]\\d{8}|800\\d{5,6}"
+    },
+    {
+      "region": "GI",
+      "dialCode": "350",
+      "nationalPrefix": null,
+      "pattern": "(?:[25]\\d|60)\\d{6}"
+    },
+    {
+      "region": "GL",
+      "dialCode": "299",
+      "nationalPrefix": null,
+      "pattern": "(?:19|[2-689]\\d|70)\\d{4}"
+    },
+    {
+      "region": "GM",
+      "dialCode": "220",
+      "nationalPrefix": null,
+      "pattern": "[48]\\d{8}|[2-9]\\d{6}"
+    },
+    {
+      "region": "GN",
+      "dialCode": "224",
+      "nationalPrefix": null,
+      "pattern": "722\\d{6}|(?:3|6\\d)\\d{7}"
+    },
+    {
+      "region": "GP",
+      "dialCode": "590",
+      "nationalPrefix": "0",
+      "pattern": "7090\\d{5}|(?:[56]9|[89]\\d)\\d{7}"
+    },
+    {
+      "region": "GQ",
+      "dialCode": "240",
+      "nationalPrefix": null,
+      "pattern": "222\\d{6}|(?:3\\d|55|[89]0)\\d{7}"
+    },
+    {
+      "region": "GR",
+      "dialCode": "30",
+      "nationalPrefix": null,
+      "pattern": "5005000\\d{3}|8\\d{9,11}|(?:[269]\\d|70)\\d{8}"
+    },
+    {
+      "region": "GT",
+      "dialCode": "502",
+      "nationalPrefix": null,
+      "pattern": "80\\d{6}|(?:1\\d{3}|[2-7])\\d{7}"
+    },
+    {
+      "region": "GU",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:[58]\\d\\d|671|900)\\d{7}"
+    },
+    {
+      "region": "GW",
+      "dialCode": "245",
+      "nationalPrefix": null,
+      "pattern": "[49]\\d{8}|4\\d{6}"
+    },
+    {
+      "region": "GY",
+      "dialCode": "592",
+      "nationalPrefix": null,
+      "pattern": "(?:[2-8]\\d{3}|9008)\\d{3}"
+    },
+    {
+      "region": "HK",
+      "dialCode": "852",
+      "nationalPrefix": null,
+      "pattern": "8[0-46-9]\\d{6,7}|9\\d{4,7}|(?:[2-7]|9\\d{3})\\d{7}"
+    },
+    {
+      "region": "HN",
+      "dialCode": "504",
+      "nationalPrefix": null,
+      "pattern": "8\\d{10}|[237-9]\\d{7}"
+    },
+    {
+      "region": "HR",
+      "dialCode": "385",
+      "nationalPrefix": "0",
+      "pattern": "[2-69]\\d{8}|80\\d{5,7}|[1-79]\\d{7}|6\\d{6}"
+    },
+    {
+      "region": "HT",
+      "dialCode": "509",
+      "nationalPrefix": null,
+      "pattern": "[2-589]\\d{7}"
+    },
+    {
+      "region": "HU",
+      "dialCode": "36",
+      "nationalPrefix": "06",
+      "pattern": "[235-7]\\d{8}|[1-9]\\d{7}"
+    },
+    {
+      "region": "ID",
+      "dialCode": "62",
+      "nationalPrefix": "0",
+      "pattern": "00[1-9]\\d{9,14}|(?:[1-36]|8\\d{5})\\d{6}|00\\d{9}|[1-9]\\d{8,10}|[2-9]\\d{7}"
+    },
+    {
+      "region": "IE",
+      "dialCode": "353",
+      "nationalPrefix": "0",
+      "pattern": "(?:1\\d|[2569])\\d{6,8}|4\\d{6,9}|7\\d{8}|8\\d{8,9}"
+    },
+    {
+      "region": "IL",
+      "dialCode": "972",
+      "nationalPrefix": "0",
+      "pattern": "1\\d{6}(?:\\d{3,5})?|[57]\\d{8}|[1-489]\\d{7}"
+    },
+    {
+      "region": "IM",
+      "dialCode": "44",
+      "nationalPrefix": "0",
+      "pattern": "1624\\d{6}|(?:[3578]\\d|90)\\d{8}"
+    },
+    {
+      "region": "IN",
+      "dialCode": "91",
+      "nationalPrefix": "0",
+      "pattern": "(?:000800|[2-9]\\d\\d)\\d{7}|1\\d{7,12}"
+    },
+    {
+      "region": "IO",
+      "dialCode": "246",
+      "nationalPrefix": null,
+      "pattern": "3\\d{6}"
+    },
+    {
+      "region": "IQ",
+      "dialCode": "964",
+      "nationalPrefix": "0",
+      "pattern": "(?:1|7\\d\\d)\\d{7}|[2-6]\\d{7,8}"
+    },
+    {
+      "region": "IR",
+      "dialCode": "98",
+      "nationalPrefix": "0",
+      "pattern": "[1-9]\\d{9}|(?:[1-8]\\d\\d|9)\\d{3,4}"
+    },
+    {
+      "region": "IS",
+      "dialCode": "354",
+      "nationalPrefix": null,
+      "pattern": "(?:38\\d|[4-9])\\d{6}"
+    },
+    {
+      "region": "IT",
+      "dialCode": "39",
+      "nationalPrefix": null,
+      "pattern": "0\\d{5,11}|1\\d{8,10}|3(?:[0-8]\\d{7,10}|9\\d{7,8})|(?:43|55|70)\\d{8}|8\\d{5}(?:\\d{2,4})?"
+    },
+    {
+      "region": "JE",
+      "dialCode": "44",
+      "nationalPrefix": "0",
+      "pattern": "1534\\d{6}|(?:[3578]\\d|90)\\d{8}"
+    },
+    {
+      "region": "JM",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:[58]\\d\\d|658|900)\\d{7}"
+    },
+    {
+      "region": "JO",
+      "dialCode": "962",
+      "nationalPrefix": "0",
+      "pattern": "(?:(?:[2689]|7\\d)\\d|32|427|53)\\d{6}"
+    },
+    {
+      "region": "JP",
+      "dialCode": "81",
+      "nationalPrefix": "0",
+      "pattern": "00[1-9]\\d{6,14}|[25-9]\\d{9}|(?:00|[1-9]\\d\\d)\\d{6}"
+    },
+    {
+      "region": "KE",
+      "dialCode": "254",
+      "nationalPrefix": "0",
+      "pattern": "(?:[17]\\d\\d|900)\\d{6}|(?:2|80)0\\d{6,7}|[4-6]\\d{6,8}"
+    },
+    {
+      "region": "KG",
+      "dialCode": "996",
+      "nationalPrefix": "0",
+      "pattern": "8\\d{9}|[235-9]\\d{8}"
+    },
+    {
+      "region": "KH",
+      "dialCode": "855",
+      "nationalPrefix": "0",
+      "pattern": "1\\d{9}|[1-9]\\d{7,8}"
+    },
+    {
+      "region": "KI",
+      "dialCode": "686",
+      "nationalPrefix": "0",
+      "pattern": "(?:[37]\\d|6[0-79])\\d{6}|(?:[2-48]\\d|50)\\d{3}"
+    },
+    {
+      "region": "KM",
+      "dialCode": "269",
+      "nationalPrefix": null,
+      "pattern": "[3478]\\d{6}"
+    },
+    {
+      "region": "KN",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:[58]\\d\\d|900)\\d{7}"
+    },
+    {
+      "region": "KP",
+      "dialCode": "850",
+      "nationalPrefix": "0",
+      "pattern": "85\\d{6}|(?:19\\d|[2-7])\\d{7}"
+    },
+    {
+      "region": "KR",
+      "dialCode": "82",
+      "nationalPrefix": "0",
+      "pattern": "00[1-9]\\d{8,11}|(?:[12]|5\\d{3})\\d{7}|[13-6]\\d{9}|(?:[1-6]\\d|80)\\d{7}|[3-6]\\d{4,5}|(?:00|7)0\\d{8}"
+    },
+    {
+      "region": "KW",
+      "dialCode": "965",
+      "nationalPrefix": null,
+      "pattern": "18\\d{5}|(?:[2569]\\d|41)\\d{6}"
+    },
+    {
+      "region": "KY",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:345|[58]\\d\\d|900)\\d{7}"
+    },
+    {
+      "region": "KZ",
+      "dialCode": "7",
+      "nationalPrefix": "8",
+      "pattern": "8\\d{13}|[78]\\d{9}"
+    },
+    {
+      "region": "LA",
+      "dialCode": "856",
+      "nationalPrefix": "0",
+      "pattern": "(?:2\\d|3)\\d{8}|(?:[235-8]\\d|41)\\d{6}"
+    },
+    {
+      "region": "LB",
+      "dialCode": "961",
+      "nationalPrefix": "0",
+      "pattern": "[27-9]\\d{7}|[13-9]\\d{6}"
+    },
+    {
+      "region": "LC",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:[58]\\d\\d|758|900)\\d{7}"
+    },
+    {
+      "region": "LI",
+      "dialCode": "423",
+      "nationalPrefix": "0",
+      "pattern": "[68]\\d{8}|(?:[2378]\\d|90)\\d{5}"
+    },
+    {
+      "region": "LK",
+      "dialCode": "94",
+      "nationalPrefix": "0",
+      "pattern": "[1-9]\\d{8}"
+    },
+    {
+      "region": "LR",
+      "dialCode": "231",
+      "nationalPrefix": "0",
+      "pattern": "(?:[2457]\\d|33|88)\\d{7}|(?:2\\d|[4-6])\\d{6}"
+    },
+    {
+      "region": "LS",
+      "dialCode": "266",
+      "nationalPrefix": null,
+      "pattern": "(?:[256]\\d\\d|800)\\d{5}"
+    },
+    {
+      "region": "LT",
+      "dialCode": "370",
+      "nationalPrefix": "0",
+      "pattern": "(?:[3469]\\d|52|[78]0)\\d{6}"
+    },
+    {
+      "region": "LU",
+      "dialCode": "352",
+      "nationalPrefix": null,
+      "pattern": "35[013-9]\\d{4,8}|6\\d{8}|35\\d{2,4}|(?:[2457-9]\\d|3[0-46-9])\\d{2,9}"
+    },
+    {
+      "region": "LV",
+      "dialCode": "371",
+      "nationalPrefix": null,
+      "pattern": "(?:[268]\\d|78|90)\\d{6}"
+    },
+    {
+      "region": "LY",
+      "dialCode": "218",
+      "nationalPrefix": "0",
+      "pattern": "[2-9]\\d{8}"
+    },
+    {
+      "region": "MA",
+      "dialCode": "212",
+      "nationalPrefix": "0",
+      "pattern": "[5-8]\\d{8}"
+    },
+    {
+      "region": "MC",
+      "dialCode": "377",
+      "nationalPrefix": "0",
+      "pattern": "(?:[3489]|[67]\\d)\\d{7}"
+    },
+    {
+      "region": "MD",
+      "dialCode": "373",
+      "nationalPrefix": "0",
+      "pattern": "(?:[235-7]\\d|[89]0)\\d{6}"
+    },
+    {
+      "region": "ME",
+      "dialCode": "382",
+      "nationalPrefix": "0",
+      "pattern": "(?:20|[3-79]\\d)\\d{6}|80\\d{6,7}"
+    },
+    {
+      "region": "MF",
+      "dialCode": "590",
+      "nationalPrefix": "0",
+      "pattern": "7090\\d{5}|(?:[56]9|[89]\\d)\\d{7}"
+    },
+    {
+      "region": "MG",
+      "dialCode": "261",
+      "nationalPrefix": "0",
+      "pattern": "[23]\\d{8}"
+    },
+    {
+      "region": "MH",
+      "dialCode": "692",
+      "nationalPrefix": "1",
+      "pattern": "329\\d{4}|(?:[256]\\d|45)\\d{5}"
+    },
+    {
+      "region": "MK",
+      "dialCode": "389",
+      "nationalPrefix": "0",
+      "pattern": "[2-578]\\d{7}"
+    },
+    {
+      "region": "ML",
+      "dialCode": "223",
+      "nationalPrefix": null,
+      "pattern": "[24-9]\\d{7}"
+    },
+    {
+      "region": "MM",
+      "dialCode": "95",
+      "nationalPrefix": "0",
+      "pattern": "1\\d{5,7}|95\\d{6}|(?:[4-7]|9[0-46-9])\\d{6,8}|(?:2|8\\d)\\d{5,8}"
+    },
+    {
+      "region": "MN",
+      "dialCode": "976",
+      "nationalPrefix": "0",
+      "pattern": "[12]\\d{7,9}|[5-9]\\d{7}"
+    },
+    {
+      "region": "MO",
+      "dialCode": "853",
+      "nationalPrefix": null,
+      "pattern": "0800\\d{3}|(?:28|[68]\\d)\\d{6}"
+    },
+    {
+      "region": "MP",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "[58]\\d{9}|(?:67|90)0\\d{7}"
+    },
+    {
+      "region": "MQ",
+      "dialCode": "596",
+      "nationalPrefix": "0",
+      "pattern": "7091\\d{5}|(?:[56]9|[89]\\d)\\d{7}"
+    },
+    {
+      "region": "MR",
+      "dialCode": "222",
+      "nationalPrefix": null,
+      "pattern": "(?:[2-4]\\d\\d|800)\\d{5}"
+    },
+    {
+      "region": "MS",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:[58]\\d\\d|664|900)\\d{7}"
+    },
+    {
+      "region": "MT",
+      "dialCode": "356",
+      "nationalPrefix": null,
+      "pattern": "3550\\d{4}|(?:[2579]\\d\\d|800)\\d{5}"
+    },
+    {
+      "region": "MU",
+      "dialCode": "230",
+      "nationalPrefix": null,
+      "pattern": "(?:[57]|8\\d\\d)\\d{7}|[2-468]\\d{6}"
+    },
+    {
+      "region": "MV",
+      "dialCode": "960",
+      "nationalPrefix": null,
+      "pattern": "(?:800|9[0-57-9]\\d)\\d{7}|[34679]\\d{6}"
+    },
+    {
+      "region": "MW",
+      "dialCode": "265",
+      "nationalPrefix": "0",
+      "pattern": "(?:[1289]\\d|31|77)\\d{7}|1\\d{6}"
+    },
+    {
+      "region": "MX",
+      "dialCode": "52",
+      "nationalPrefix": null,
+      "pattern": "[2-9]\\d{9}"
+    },
+    {
+      "region": "MY",
+      "dialCode": "60",
+      "nationalPrefix": "0",
+      "pattern": "1\\d{8,9}|(?:3\\d|[4-9])\\d{7}"
+    },
+    {
+      "region": "MZ",
+      "dialCode": "258",
+      "nationalPrefix": null,
+      "pattern": "(?:2|8\\d)\\d{7}"
+    },
+    {
+      "region": "NA",
+      "dialCode": "264",
+      "nationalPrefix": "0",
+      "pattern": "[68]\\d{7,8}"
+    },
+    {
+      "region": "NC",
+      "dialCode": "687",
+      "nationalPrefix": null,
+      "pattern": "(?:050|[2-57-9]\\d\\d)\\d{3}"
+    },
+    {
+      "region": "NE",
+      "dialCode": "227",
+      "nationalPrefix": null,
+      "pattern": "[027-9]\\d{7}"
+    },
+    {
+      "region": "NF",
+      "dialCode": "672",
+      "nationalPrefix": null,
+      "pattern": "[13]\\d{5}"
+    },
+    {
+      "region": "NG",
+      "dialCode": "234",
+      "nationalPrefix": "0",
+      "pattern": "(?:20|9\\d)\\d{8}|[78]\\d{9,13}"
+    },
+    {
+      "region": "NI",
+      "dialCode": "505",
+      "nationalPrefix": null,
+      "pattern": "(?:1800|[25-8]\\d{3})\\d{4}"
+    },
+    {
+      "region": "NL",
+      "dialCode": "31",
+      "nationalPrefix": "0",
+      "pattern": "(?:[124-7]\\d\\d|3(?:[02-9]\\d|1[0-8]))\\d{6}|8\\d{6,9}|9\\d{6,10}|1\\d{4,5}"
+    },
+    {
+      "region": "NO",
+      "dialCode": "47",
+      "nationalPrefix": null,
+      "pattern": "(?:0|[2-9]\\d{3})\\d{4}"
+    },
+    {
+      "region": "NP",
+      "dialCode": "977",
+      "nationalPrefix": "0",
+      "pattern": "(?:1\\d|9)\\d{9}|[1-9]\\d{7}"
+    },
+    {
+      "region": "NR",
+      "dialCode": "674",
+      "nationalPrefix": null,
+      "pattern": "(?:222|444|(?:55|8\\d)\\d|666|777|999)\\d{4}"
+    },
+    {
+      "region": "NU",
+      "dialCode": "683",
+      "nationalPrefix": null,
+      "pattern": "(?:[4-7]|888\\d)\\d{3}"
+    },
+    {
+      "region": "NZ",
+      "dialCode": "64",
+      "nationalPrefix": "0",
+      "pattern": "11\\d{8,12}|[29]\\d{7,9}|(?:[34]\\d|6[0-35-9])\\d{6}|50\\d{5}(?:\\d{2,3})?|7\\d{7,8}|8\\d{4,9}"
+    },
+    {
+      "region": "OM",
+      "dialCode": "968",
+      "nationalPrefix": null,
+      "pattern": "(?:1505|[279]\\d{3}|500)\\d{4}|800\\d{5,6}"
+    },
+    {
+      "region": "PA",
+      "dialCode": "507",
+      "nationalPrefix": null,
+      "pattern": "(?:00800|8\\d{3})\\d{6}|[68]\\d{7}|[1-57-9]\\d{6}"
+    },
+    {
+      "region": "PE",
+      "dialCode": "51",
+      "nationalPrefix": "0",
+      "pattern": "(?:[14-8]|9\\d)\\d{7}"
+    },
+    {
+      "region": "PF",
+      "dialCode": "689",
+      "nationalPrefix": null,
+      "pattern": "4\\d{5}(?:\\d{2})?|8\\d{7,8}"
+    },
+    {
+      "region": "PG",
+      "dialCode": "675",
+      "nationalPrefix": null,
+      "pattern": "(?:180|[78]\\d{3})\\d{4}|(?:[2-589]\\d|64)\\d{5}"
+    },
+    {
+      "region": "PH",
+      "dialCode": "63",
+      "nationalPrefix": "0",
+      "pattern": "(?:[2-7]|9\\d)\\d{8}|2\\d{5}|(?:1800|8)\\d{7,9}"
+    },
+    {
+      "region": "PK",
+      "dialCode": "92",
+      "nationalPrefix": "0",
+      "pattern": "122\\d{6}|[24-8]\\d{10,11}|9(?:[013-9]\\d{8,10}|2(?:[01]\\d\\d|2(?:[06-8]\\d|1[01]))\\d{7})|(?:[2-8]\\d{3}|92(?:[0-7]\\d|8[1-9]))\\d{6}|[24-9]\\d{8}|[89]\\d{7}"
+    },
+    {
+      "region": "PL",
+      "dialCode": "48",
+      "nationalPrefix": null,
+      "pattern": "(?:6|8\\d\\d)\\d{7}|[1-9]\\d{6}(?:\\d{2})?|[26]\\d{5}"
+    },
+    {
+      "region": "PM",
+      "dialCode": "508",
+      "nationalPrefix": "0",
+      "pattern": "[78]\\d{8}|[2-9]\\d{5}"
+    },
+    {
+      "region": "PR",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:[589]\\d\\d|787)\\d{7}"
+    },
+    {
+      "region": "PS",
+      "dialCode": "970",
+      "nationalPrefix": "0",
+      "pattern": "[2489]2\\d{6}|(?:1\\d|5)\\d{8}"
+    },
+    {
+      "region": "PT",
+      "dialCode": "351",
+      "nationalPrefix": null,
+      "pattern": "1693\\d{5}|(?:[26-9]\\d|30)\\d{7}"
+    },
+    {
+      "region": "PW",
+      "dialCode": "680",
+      "nationalPrefix": null,
+      "pattern": "(?:[24-8]\\d\\d|345|900)\\d{4}"
+    },
+    {
+      "region": "PY",
+      "dialCode": "595",
+      "nationalPrefix": "0",
+      "pattern": "[36-8]\\d{5,8}|4\\d{6,8}|59\\d{6}|9\\d{5,10}|(?:2\\d|5[0-8])\\d{6,7}"
+    },
+    {
+      "region": "QA",
+      "dialCode": "974",
+      "nationalPrefix": null,
+      "pattern": "800\\d{4}|(?:2|800)\\d{6}|(?:0080|[3-7])\\d{7}"
+    },
+    {
+      "region": "RE",
+      "dialCode": "262",
+      "nationalPrefix": "0",
+      "pattern": "709\\d{6}|(?:26|[689]\\d)\\d{7}"
+    },
+    {
+      "region": "RO",
+      "dialCode": "40",
+      "nationalPrefix": "0",
+      "pattern": "(?:[2378]\\d|90)\\d{7}|[23]\\d{5}"
+    },
+    {
+      "region": "RS",
+      "dialCode": "381",
+      "nationalPrefix": "0",
+      "pattern": "38[02-9]\\d{6,9}|6\\d{7,9}|90\\d{4,8}|38\\d{5,6}|(?:7\\d\\d|800)\\d{3,9}|(?:[12]\\d|3[0-79])\\d{5,10}"
+    },
+    {
+      "region": "RU",
+      "dialCode": "7",
+      "nationalPrefix": "8",
+      "pattern": "8\\d{13}|[347-9]\\d{9}"
+    },
+    {
+      "region": "RW",
+      "dialCode": "250",
+      "nationalPrefix": "0",
+      "pattern": "(?:06|[27]\\d\\d|[89]00)\\d{6}"
+    },
+    {
+      "region": "SA",
+      "dialCode": "966",
+      "nationalPrefix": "0",
+      "pattern": "(?:[15]\\d|800|92)\\d{7}"
+    },
+    {
+      "region": "SB",
+      "dialCode": "677",
+      "nationalPrefix": null,
+      "pattern": "[6-9]\\d{6}|[1-6]\\d{4}"
+    },
+    {
+      "region": "SC",
+      "dialCode": "248",
+      "nationalPrefix": null,
+      "pattern": "(?:[2489]\\d|64)\\d{5}"
+    },
+    {
+      "region": "SD",
+      "dialCode": "249",
+      "nationalPrefix": "0",
+      "pattern": "[19]\\d{8}"
+    },
+    {
+      "region": "SE",
+      "dialCode": "46",
+      "nationalPrefix": "0",
+      "pattern": "(?:[26]\\d\\d|9)\\d{9}|[1-9]\\d{8}|[1-689]\\d{7}|[1-4689]\\d{6}|2\\d{5}"
+    },
+    {
+      "region": "SG",
+      "dialCode": "65",
+      "nationalPrefix": null,
+      "pattern": "(?:(?:1\\d|8)\\d\\d|7000)\\d{7}|[3689]\\d{7}"
+    },
+    {
+      "region": "SH",
+      "dialCode": "290",
+      "nationalPrefix": null,
+      "pattern": "(?:[2569]\\d|8)\\d{3}"
+    },
+    {
+      "region": "SI",
+      "dialCode": "386",
+      "nationalPrefix": "0",
+      "pattern": "[1-7]\\d{7}|8\\d{4,7}|90\\d{4,6}"
+    },
+    {
+      "region": "SJ",
+      "dialCode": "47",
+      "nationalPrefix": null,
+      "pattern": "0\\d{4}|(?:[489]\\d|79)\\d{6}"
+    },
+    {
+      "region": "SK",
+      "dialCode": "421",
+      "nationalPrefix": "0",
+      "pattern": "[2-689]\\d{8}|[2-59]\\d{6}|[2-5]\\d{5}"
+    },
+    {
+      "region": "SL",
+      "dialCode": "232",
+      "nationalPrefix": "0",
+      "pattern": "(?:[237-9]\\d|66)\\d{6}"
+    },
+    {
+      "region": "SM",
+      "dialCode": "378",
+      "nationalPrefix": null,
+      "pattern": "(?:0549|[5-7]\\d)\\d{6}"
+    },
+    {
+      "region": "SN",
+      "dialCode": "221",
+      "nationalPrefix": null,
+      "pattern": "(?:[378]\\d|93)\\d{7}"
+    },
+    {
+      "region": "SO",
+      "dialCode": "252",
+      "nationalPrefix": "0",
+      "pattern": "[346-9]\\d{8}|[12679]\\d{7}|[1-5]\\d{6}|[1348]\\d{5}"
+    },
+    {
+      "region": "SR",
+      "dialCode": "597",
+      "nationalPrefix": null,
+      "pattern": "(?:[2-5]|[6-9]\\d)\\d{5}"
+    },
+    {
+      "region": "SS",
+      "dialCode": "211",
+      "nationalPrefix": "0",
+      "pattern": "[19]\\d{8}"
+    },
+    {
+      "region": "ST",
+      "dialCode": "239",
+      "nationalPrefix": null,
+      "pattern": "(?:22|9\\d)\\d{5}"
+    },
+    {
+      "region": "SV",
+      "dialCode": "503",
+      "nationalPrefix": null,
+      "pattern": "[25-7]\\d{7}|(?:80\\d|900)\\d{4}(?:\\d{4})?"
+    },
+    {
+      "region": "SX",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "7215\\d{6}|(?:[58]\\d\\d|900)\\d{7}"
+    },
+    {
+      "region": "SY",
+      "dialCode": "963",
+      "nationalPrefix": "0",
+      "pattern": "[1-359]\\d{8}|[1-5]\\d{7}"
+    },
+    {
+      "region": "SZ",
+      "dialCode": "268",
+      "nationalPrefix": null,
+      "pattern": "0800\\d{4}|(?:[237]\\d|900)\\d{6}"
+    },
+    {
+      "region": "TA",
+      "dialCode": "290",
+      "nationalPrefix": null,
+      "pattern": "8\\d{3}"
+    },
+    {
+      "region": "TC",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:[58]\\d\\d|649|900)\\d{7}"
+    },
+    {
+      "region": "TD",
+      "dialCode": "235",
+      "nationalPrefix": null,
+      "pattern": "(?:22|[3689]\\d|77)\\d{6}"
+    },
+    {
+      "region": "TG",
+      "dialCode": "228",
+      "nationalPrefix": null,
+      "pattern": "[279]\\d{7}"
+    },
+    {
+      "region": "TH",
+      "dialCode": "66",
+      "nationalPrefix": "0",
+      "pattern": "(?:001800|[2-57]|[689]\\d)\\d{7}|1\\d{7,9}"
+    },
+    {
+      "region": "TJ",
+      "dialCode": "992",
+      "nationalPrefix": null,
+      "pattern": "(?:[0-57-9]\\d|66)\\d{7}"
+    },
+    {
+      "region": "TK",
+      "dialCode": "690",
+      "nationalPrefix": null,
+      "pattern": "[2-47]\\d{3,6}"
+    },
+    {
+      "region": "TL",
+      "dialCode": "670",
+      "nationalPrefix": null,
+      "pattern": "7\\d{7}|(?:[2-47]\\d|[89]0)\\d{5}"
+    },
+    {
+      "region": "TM",
+      "dialCode": "993",
+      "nationalPrefix": "8",
+      "pattern": "[1-7]\\d{7}"
+    },
+    {
+      "region": "TN",
+      "dialCode": "216",
+      "nationalPrefix": null,
+      "pattern": "[2-57-9]\\d{7}"
+    },
+    {
+      "region": "TO",
+      "dialCode": "676",
+      "nationalPrefix": null,
+      "pattern": "(?:0800|(?:[5-8]\\d\\d|999)\\d)\\d{3}|[2-8]\\d{4}"
+    },
+    {
+      "region": "TR",
+      "dialCode": "90",
+      "nationalPrefix": "0",
+      "pattern": "4\\d{6}|8\\d{11,12}|(?:[2-58]\\d\\d|900)\\d{7}"
+    },
+    {
+      "region": "TT",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:[58]\\d\\d|900)\\d{7}"
+    },
+    {
+      "region": "TV",
+      "dialCode": "688",
+      "nationalPrefix": null,
+      "pattern": "(?:2|7\\d\\d|90)\\d{4}"
+    },
+    {
+      "region": "TW",
+      "dialCode": "886",
+      "nationalPrefix": "0",
+      "pattern": "[2-689]\\d{8}|7\\d{9,10}|[2-8]\\d{7}|2\\d{6}"
+    },
+    {
+      "region": "TZ",
+      "dialCode": "255",
+      "nationalPrefix": "0",
+      "pattern": "(?:[25-8]\\d|41|90)\\d{7}"
+    },
+    {
+      "region": "UA",
+      "dialCode": "380",
+      "nationalPrefix": "0",
+      "pattern": "[89]\\d{9}|[3-9]\\d{8}"
+    },
+    {
+      "region": "UG",
+      "dialCode": "256",
+      "nationalPrefix": "0",
+      "pattern": "800\\d{6}|(?:[29]0|[347]\\d)\\d{7}"
+    },
+    {
+      "region": "US",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "[2-9]\\d{9}|3\\d{6}"
+    },
+    {
+      "region": "UY",
+      "dialCode": "598",
+      "nationalPrefix": "0",
+      "pattern": "0004\\d{2,9}|[1249]\\d{7}|2\\d{3,4}|(?:[49]\\d|80)\\d{5}"
+    },
+    {
+      "region": "UZ",
+      "dialCode": "998",
+      "nationalPrefix": null,
+      "pattern": "(?:20|33|[5-9]\\d)\\d{7}"
+    },
+    {
+      "region": "VA",
+      "dialCode": "39",
+      "nationalPrefix": null,
+      "pattern": "0\\d{5,10}|3[0-8]\\d{7,10}|55\\d{8}|8\\d{5}(?:\\d{2,4})?|(?:1\\d|39)\\d{7,8}"
+    },
+    {
+      "region": "VC",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:[58]\\d\\d|784|900)\\d{7}"
+    },
+    {
+      "region": "VE",
+      "dialCode": "58",
+      "nationalPrefix": "0",
+      "pattern": "[68]00\\d{7}|(?:[24]\\d|[59]0)\\d{8}"
+    },
+    {
+      "region": "VG",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "(?:284|[58]\\d\\d|900)\\d{7}"
+    },
+    {
+      "region": "VI",
+      "dialCode": "1",
+      "nationalPrefix": "1",
+      "pattern": "[58]\\d{9}|(?:34|90)0\\d{7}"
+    },
+    {
+      "region": "VN",
+      "dialCode": "84",
+      "nationalPrefix": "0",
+      "pattern": "[12]\\d{9}|[135-9]\\d{8}|[16]\\d{6,7}|7\\d{6}"
+    },
+    {
+      "region": "VU",
+      "dialCode": "678",
+      "nationalPrefix": null,
+      "pattern": "[57-9]\\d{6}|(?:[238]\\d|48)\\d{3}"
+    },
+    {
+      "region": "WF",
+      "dialCode": "681",
+      "nationalPrefix": null,
+      "pattern": "(?:40|72|8\\d{4})\\d{4}|[89]\\d{5}"
+    },
+    {
+      "region": "WS",
+      "dialCode": "685",
+      "nationalPrefix": null,
+      "pattern": "(?:[2-6]|8\\d{5})\\d{4}|[78]\\d{6}|[68]\\d{5}"
+    },
+    {
+      "region": "XK",
+      "dialCode": "383",
+      "nationalPrefix": "0",
+      "pattern": "2\\d{7,8}|3\\d{7,11}|(?:4\\d\\d|[89]00)\\d{5}"
+    },
+    {
+      "region": "YE",
+      "dialCode": "967",
+      "nationalPrefix": "0",
+      "pattern": "(?:1|7\\d)\\d{7}|[1-7]\\d{6}"
+    },
+    {
+      "region": "YT",
+      "dialCode": "262",
+      "nationalPrefix": "0",
+      "pattern": "(?:639\\d|7093)\\d{5}|(?:26|80|9\\d)\\d{7}"
+    },
+    {
+      "region": "ZA",
+      "dialCode": "27",
+      "nationalPrefix": "0",
+      "pattern": "[1-79]\\d{8}|8\\d{4,9}"
+    },
+    {
+      "region": "ZM",
+      "dialCode": "260",
+      "nationalPrefix": "0",
+      "pattern": "800\\d{6}|(?:21|[579]\\d|63)\\d{7}"
+    },
+    {
+      "region": "ZW",
+      "dialCode": "263",
+      "nationalPrefix": "0",
+      "pattern": "8\\d{6}(?:\\d{3})?|[235-8]\\d{8}"
+    }
+  ]
+}

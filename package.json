@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --env-file=.env server.js",
-    "seed": "node --env-file=.env seed.js"
+    "seed": "node --env-file=.env seed.js",
+    "build:countries": "node scripts/build-countries.js"
   },
   "engines": {
     "node": ">=20.19.0"
