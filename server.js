@@ -29,6 +29,63 @@ const client = new MongoClient(MONGODB_URI);
 // Routes use these, e.g. collections.lesson.find()
 const collections = {};
 
+// Render runs the app behind a proxy, so the visitor's IP arrives in the
+// X-Forwarded-For header. "trust proxy" tells Express to read req.ip from it.
+// NOTE: this header can be faked by the client, so the IP is logged for
+// information only and is never used for any security decision.
+app.set("trust proxy", true);
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+// Send a JSON error AND remember the reason so the logger can print it.
+function sendError(res, status, message) {
+  res.locals.errorMessage = message;
+  return res.status(status).json({ error: message });
+}
+
+// Hide all but the last 4 digits of a phone number before it goes in the log.
+function maskPhone(value) {
+  const text = String(value);
+  if (text.length <= 4) return "*".repeat(text.length);
+  return "*".repeat(text.length - 4) + text.slice(-4);
+}
+
+// ---------------------------------------------------------------------------
+// Middleware (runs for every request, in this order)
+// ---------------------------------------------------------------------------
+
+// LOGGER: prints one line per request once the response has been sent:
+//   <time received>  <client IP>  <METHOD> <URL> → <status> (<duration>) [reason]
+// For POST/PUT it prints a second line with the request body (phone masked).
+app.use((req, res, next) => {
+  const receivedAt = new Date();
+  const start = process.hrtime.bigint(); // high-resolution timer
+
+  // "finish" fires after the response has been handed to the network
+  res.on("finish", () => {
+    const ms = Number(process.hrtime.bigint() - start) / 1e6;
+    const reason = res.locals.errorMessage ? `  ${res.locals.errorMessage}` : "";
+    console.log(
+      `${receivedAt.toISOString()}  ${req.ip}  ${req.method} ${req.originalUrl} → ${res.statusCode} (${ms.toFixed(1)} ms)${reason}`
+    );
+
+    if ((req.method === "POST" || req.method === "PUT") && req.body !== undefined) {
+      let body = req.body;
+      if (body && typeof body === "object" && !Array.isArray(body) && "phone" in body) {
+        body = { ...body, phone: maskPhone(body.phone) }; // copy, so the real data is untouched
+      }
+      console.log(`   body: ${JSON.stringify(body)}`);
+    }
+  });
+
+  next();
+});
+
+// Parse JSON request bodies into req.body (needed by POST and PUT routes).
+app.use(express.json());
+
 // ---------------------------------------------------------------------------
 // 3. Routes
 // ---------------------------------------------------------------------------
@@ -44,15 +101,26 @@ app.get("/", (req, res) => {
 
 // Any request that didn't match a route above ends up here.
 app.use((req, res) => {
-  res.status(404).json({ error: `Route not found: ${req.method} ${req.originalUrl}` });
+  sendError(res, 404, `Route not found: ${req.method} ${req.originalUrl}`);
 });
 
 // Error handler: Express recognises it by its FOUR parameters.
 // In Express 5, errors thrown inside async route handlers are sent here automatically.
 app.use((err, req, res, next) => {
-  console.error("Unhandled error:", err);
   if (res.headersSent) return next(err);
-  res.status(500).json({ error: "Internal server error" });
+
+  // Body that isn't valid JSON (raised by express.json()): the client's mistake.
+  if (err.type === "entity.parse.failed") {
+    return sendError(res, 400, "Request body is not valid JSON");
+  }
+  // Other client-side errors from the body parser (e.g. body too large).
+  if (err.status >= 400 && err.status < 500 && err.expose) {
+    return sendError(res, err.status, err.message);
+  }
+
+  // Anything else is a bug or an outage on our side.
+  console.error("Unhandled error:", err);
+  sendError(res, 500, "Internal server error");
 });
 
 // ---------------------------------------------------------------------------
