@@ -4,6 +4,7 @@
 // Start locally:  npm run dev     (reads settings from .env)
 // On Render:      npm start       (settings come from Render's environment variables)
 
+const fs = require("fs");
 const path = require("path");
 const express = require("express");
 const { MongoClient } = require("mongodb");
@@ -19,6 +20,19 @@ if (!MONGODB_URI) {
   console.error("MONGODB_URI is not set. Locally: create .env (see .env.example). On Render: add it under Environment.");
   process.exit(1);
 }
+
+// Country dialling codes and phone number rules (see scripts/build-countries.js).
+// Loaded once at start-up; if the file is missing or broken I stop here with a
+// clear message instead of failing later in the middle of an order.
+let countryData;
+try {
+  countryData = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "countries.json"), "utf8"));
+} catch (err) {
+  console.error("Could not load data/countries.json (run: npm run build:countries):", err.message);
+  process.exit(1);
+}
+// Quick lookup by region code, e.g. countriesByRegion.GB -> { dialCode: "44", ... }
+const countriesByRegion = Object.fromEntries(countryData.countries.map((c) => [c.region, c]));
 
 // ---------------------------------------------------------------------------
 // 2. App and database client
@@ -138,6 +152,19 @@ app.get("/", (req, res) => {
 app.get("/lessons", async (req, res) => {
   const lessons = await collections.lesson.find({}).toArray();
   res.json(lessons);
+});
+
+// GET /countries - dialling codes and phone rules for the checkout's country box.
+// Includes the source and licence so the attribution travels with the data.
+// Browsers may cache it for 1 day because it rarely changes.
+app.get("/countries", (req, res) => {
+  res.set("Cache-Control", "public, max-age=86400");
+  res.json({
+    source: countryData.source,
+    licence: countryData.licence,
+    count: countryData.count,
+    countries: countryData.countries,
+  });
 });
 
 // ---------------------------------------------------------------------------
