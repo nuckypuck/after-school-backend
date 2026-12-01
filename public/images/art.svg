@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Art">
+  <rect width="120" height="120" rx="22" fill="#ea580c"/>
+  <path fill="#fff" fill-rule="evenodd" d="M60 22 C32 22 20 42 20 60 C20 82 38 98 58 98 C68 98 68 90 64 84 C60 78 64 72 72 72 H82 C94 72 100 64 100 54 C100 34 82 22 60 22 Z M44 44 a7 7 0 1 0 0.1 0 Z M64 36 a7 7 0 1 0 0.1 0 Z M82 48 a7 7 0 1 0 0.1 0 Z M38 66 a7 7 0 1 0 0.1 0 Z"/>
+</svg>

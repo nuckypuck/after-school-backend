@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Dance">
+  <rect width="120" height="120" rx="22" fill="#c026d3"/>
+  <circle cx="64" cy="26" r="9" fill="#fff"/>
+  <path d="M62 38 L56 66 L40 94 M56 66 L72 92 M60 46 L38 38 M60 46 L84 34" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

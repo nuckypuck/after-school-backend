@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Arabic">
+  <rect width="120" height="120" rx="22" fill="#0d9488"/>
+  <!-- the letter ain (ع) drawn as a path, so it doesn't depend on fonts -->
+  <path d="M76 38 Q66 24 52 30 Q42 36 48 46 Q52 52 62 52 Q40 56 38 74 Q38 94 64 94 Q76 94 84 88" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

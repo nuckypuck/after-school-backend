@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Chess">
+  <rect width="120" height="120" rx="22" fill="#475569"/>
+  <circle cx="60" cy="36" r="12" fill="#fff"/>
+  <path fill="#fff" d="M50 50 H70 L74 80 H46 Z"/>
+  <rect x="36" y="82" width="48" height="12" rx="4" fill="#fff"/>
+</svg>

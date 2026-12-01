@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Science">
+  <rect width="120" height="120" rx="22" fill="#059669"/>
+  <path d="M48 26 H72 M52 26 V52 L32 90 Q29 96 36 96 H84 Q91 96 88 90 L68 52 V26" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M40 78 H80" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
