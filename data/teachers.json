@@ -1,0 +1,8 @@
+[
+  { "firstName": "Mathew", "lastName": "Matics",     "lessons": ["Maths", "Music"] },
+  { "firstName": "Mo",     "lastName": "Lecule",     "lessons": ["Science", "Swimming"] },
+  { "firstName": "Dee",    "lastName": "Bugg",       "lessons": ["Coding", "Art"] },
+  { "firstName": "Jim",    "lastName": "Nasium",     "lessons": ["Rugby", "Dance"] },
+  { "firstName": "Rook",   "lastName": "E. Mistake", "lessons": ["Chess", "Drama"] },
+  { "firstName": "Paige",  "lastName": "Turner",     "lessons": ["English", "Arabic"] }
+]

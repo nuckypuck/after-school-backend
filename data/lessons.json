@@ -1,0 +1,14 @@
+[
+  { "topic": "Maths",    "location": "Hendon",        "price": 100, "space": 5, "image": "maths.svg" },
+  { "topic": "English",  "location": "Colindale",     "price": 80,  "space": 5, "image": "english.svg" },
+  { "topic": "Science",  "location": "Brent Cross",   "price": 90,  "space": 5, "image": "science.svg" },
+  { "topic": "Music",    "location": "Golders Green", "price": 95,  "space": 5, "image": "music.svg" },
+  { "topic": "Art",      "location": "Mill Hill",     "price": 70,  "space": 5, "image": "art.svg" },
+  { "topic": "Coding",   "location": "Hendon",        "price": 120, "space": 5, "image": "coding.svg" },
+  { "topic": "Drama",    "location": "Finchley",      "price": 75,  "space": 5, "image": "drama.svg" },
+  { "topic": "Rugby",    "location": "Edgware",       "price": 60,  "space": 5, "image": "rugby.svg" },
+  { "topic": "Chess",    "location": "Colindale",     "price": 65,  "space": 5, "image": "chess.svg" },
+  { "topic": "Arabic",   "location": "Golders Green", "price": 85,  "space": 5, "image": "arabic.svg" },
+  { "topic": "Swimming", "location": "Brent Cross",   "price": 110, "space": 5, "image": "swimming.svg" },
+  { "topic": "Dance",    "location": "Mill Hill",     "price": 70,  "space": 5, "image": "dance.svg" }
+]
