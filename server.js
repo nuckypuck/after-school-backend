@@ -7,7 +7,7 @@
 const fs = require("fs");
 const path = require("path");
 const express = require("express");
-const { MongoClient } = require("mongodb");
+const { MongoClient, ObjectId } = require("mongodb");
 
 // ---------------------------------------------------------------------------
 // 1. Configuration (from environment variables)
@@ -65,6 +65,94 @@ function maskPhone(value) {
   const text = String(value);
   if (text.length <= 4) return "*".repeat(text.length);
   return "*".repeat(text.length - 4) + text.slice(-4);
+}
+
+// ---------------------------------------------------------------------------
+// Order validation helpers (used by POST /orders)
+// Each returns { value } when the input is fine, or { error } with a message
+// telling the user exactly what to fix. Nothing is changed silently except
+// trimming/collapsing spaces in the name, and the cleaned name is sent back.
+// ---------------------------------------------------------------------------
+
+// Country names for messages, e.g. "GB" -> "United Kingdom" (built into Node).
+const regionNames = new Intl.DisplayNames(["en-GB"], { type: "region" });
+function countryLabel(country) {
+  let name = country.region;
+  try { name = regionNames.of(country.region) || name; } catch { /* keep the code */ }
+  return `${name} (+${country.dialCode})`;
+}
+
+// Name rule: first + last name (middle names allowed), letters A-Z only,
+// each word starts with a capital, max 50 characters.
+const NAME_PATTERN = /^[A-Z][a-zA-Z]*( [A-Z][a-zA-Z]*)+$/;
+
+function validateName(raw) {
+  if (typeof raw !== "string" || raw.trim() === "") return { error: "Name is required" };
+  const name = raw.trim().replace(/\s+/g, " "); // remove outer spaces, collapse inner runs
+  if (name.length > 50) return { error: "Name is too long (max 50 characters)" };
+  if (/[^A-Za-z ]/.test(name)) return { error: "Name can only contain letters A-Z and spaces" };
+  if (name.split(" ").length < 2) return { error: "Please enter your first and last name" };
+  if (!NAME_PATTERN.test(name)) return { error: "Each name must start with a capital letter" };
+  return { value: name };
+}
+
+// Compiled phone patterns, created the first time each country is used.
+const phonePatternCache = new Map();
+function phonePatternFor(country) {
+  if (!phonePatternCache.has(country.region)) {
+    phonePatternCache.set(country.region, new RegExp(`^(?:${country.pattern})$`));
+  }
+  return phonePatternCache.get(country.region);
+}
+
+// Phone rule: digits only; drop the national prefix (e.g. the UK's leading 0)
+// when the rest is a valid number; must match that country's pattern.
+function validatePhone(regionRaw, phoneRaw) {
+  if (typeof regionRaw !== "string" || !countriesByRegion[regionRaw]) {
+    return { error: `Unknown phone country: ${regionRaw}. Use a region code such as "GB"` };
+  }
+  const country = countriesByRegion[regionRaw];
+  if (typeof phoneRaw !== "string" || phoneRaw === "") {
+    return { error: "Phone is required (send it as text, e.g. \"07123456789\", so a leading 0 is kept)" };
+  }
+  if (!/^\d+$/.test(phoneRaw)) return { error: "Phone can only contain digits 0-9" };
+
+  const pattern = phonePatternFor(country);
+  let national = phoneRaw;
+  const prefix = country.nationalPrefix;
+  if (prefix && national.startsWith(prefix) && pattern.test(national.slice(prefix.length))) {
+    national = national.slice(prefix.length); // e.g. 07123456789 -> 7123456789
+  }
+  if (!pattern.test(national)) {
+    return { error: `Phone number is not valid for ${countryLabel(country)}` };
+  }
+  return { value: { phone: national, phoneCountryCode: country.dialCode, phoneRegion: country.region } };
+}
+
+// Items rule: a non-empty list of { lessonId, spaces }, each lesson only once.
+const OBJECT_ID_PATTERN = /^[0-9a-fA-F]{24}$/;
+function validateItems(items) {
+  if (!Array.isArray(items) || items.length === 0) {
+    return { error: "Items must be a non-empty list of { lessonId, spaces }" };
+  }
+  const seen = new Set();
+  for (const item of items) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+      return { error: "Each item must be an object { lessonId, spaces }" };
+    }
+    const extra = Object.keys(item).filter((k) => k !== "lessonId" && k !== "spaces");
+    if (extra.length) return { error: `Unknown item field(s): ${extra.join(", ")}. Allowed: lessonId, spaces` };
+    if (typeof item.lessonId !== "string" || !OBJECT_ID_PATTERN.test(item.lessonId)) {
+      return { error: `Invalid lesson id: ${item.lessonId}` };
+    }
+    if (!Number.isInteger(item.spaces) || item.spaces < 1) {
+      return { error: `Spaces must be a whole number of 1 or more (lesson ${item.lessonId})` };
+    }
+    const key = item.lessonId.toLowerCase();
+    if (seen.has(key)) return { error: `Lesson listed twice in the order: ${item.lessonId}` };
+    seen.add(key);
+  }
+  return { value: items };
 }
 
 // ---------------------------------------------------------------------------
@@ -152,6 +240,60 @@ app.get("/", (req, res) => {
 app.get("/lessons", async (req, res) => {
   const lessons = await collections.lesson.find({}).toArray();
   res.json(lessons);
+});
+
+// POST /orders - saves a new order to the "order" collection.
+// Body: { "name": "Samy Wanas", "phoneRegion": "GB", "phone": "07123456789",
+//         "items": [ { "lessonId": "<24-hex id>", "spaces": 2 } ] }
+// Steps: check the input -> check the lessons exist and have enough spaces -> save.
+// Note: this does NOT reduce the lessons' spaces; the front-end does that next
+// with PUT /lessons/:id, as the brief describes.
+const ORDER_FIELDS = ["name", "phoneRegion", "phone", "items"];
+
+app.post("/orders", async (req, res) => {
+  const body = req.body;
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return sendError(res, 400, "Request body must be a JSON object (Content-Type: application/json)");
+  }
+  const extra = Object.keys(body).filter((k) => !ORDER_FIELDS.includes(k));
+  if (extra.length) {
+    return sendError(res, 400, `Unknown field(s): ${extra.join(", ")}. Allowed: ${ORDER_FIELDS.join(", ")}`);
+  }
+
+  // 1. Check the input
+  const name = validateName(body.name);
+  if (name.error) return sendError(res, 400, name.error);
+  const phone = validatePhone(body.phoneRegion, body.phone);
+  if (phone.error) return sendError(res, 400, phone.error);
+  const items = validateItems(body.items);
+  if (items.error) return sendError(res, 400, items.error);
+
+  // 2. Check every lesson exists and has enough spaces left
+  const ids = items.value.map((item) => new ObjectId(item.lessonId));
+  const lessons = await collections.lesson.find({ _id: { $in: ids } }).toArray();
+  const lessonById = new Map(lessons.map((l) => [l._id.toString(), l]));
+
+  for (const item of items.value) {
+    const lesson = lessonById.get(item.lessonId.toLowerCase());
+    if (!lesson) return sendError(res, 404, `Lesson not found: ${item.lessonId}`);
+    if (lesson.space < item.spaces) {
+      const left = lesson.space === 0 ? `${lesson.topic} is full` : `Only ${lesson.space} space(s) left in ${lesson.topic}`;
+      return sendError(res, 409, `${left} (requested ${item.spaces})`);
+    }
+  }
+
+  // 3. Build and save the order (totals worked out here, not trusted from the client)
+  const order = {
+    name: name.value,
+    ...phone.value, // phone, phoneCountryCode, phoneRegion
+    lessonIDs: ids,
+    spaces: items.value.reduce((total, item) => total + item.spaces, 0),
+    items: items.value.map((item) => ({ lessonId: new ObjectId(item.lessonId), spaces: item.spaces })),
+    createdAt: new Date(),
+  };
+  const result = await collections.order.insertOne(order);
+
+  res.status(201).json({ message: "Order submitted", orderId: result.insertedId, order: { _id: result.insertedId, ...order } });
 });
 
 // GET /countries - dialling codes and phone rules for the checkout's country box.
