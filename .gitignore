@@ -1,0 +1,11 @@
+# Dependencies (never commit; the brief also says not to submit these)
+node_modules/
+
+# Secrets (MongoDB connection string lives here)
+.env
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+npm-debug.log*

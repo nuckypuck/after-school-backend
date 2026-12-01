@@ -1,0 +1,20 @@
+{
+  "name": "after-school-backend",
+  "version": "1.0.0",
+  "description": "CST3144 coursework - Express.js REST API for the after-school lessons app (M00949455)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file=.env server.js",
+    "seed": "node --env-file=.env seed.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongodb": "^7.9.1"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
