@@ -4,6 +4,7 @@
 // Start locally:  npm run dev     (reads settings from .env)
 // On Render:      npm start       (settings come from Render's environment variables)
 
+const path = require("path");
 const express = require("express");
 const { MongoClient } = require("mongodb");
 
@@ -85,6 +86,26 @@ app.use((req, res, next) => {
 
 // Parse JSON request bodies into req.body (needed by POST and PUT routes).
 app.use(express.json());
+
+// STATIC FILES: lesson images, e.g. GET /images/maths.svg
+// If the file exists it is sent (browsers may cache it for 1 day).
+// If not, express.static calls next() and the handler below replies with an error.
+const IMAGES_DIR = path.join(__dirname, "public", "images");
+app.use("/images", express.static(IMAGES_DIR, { maxAge: "1d" }));
+
+// Image-not-found handler (only reached when express.static found no file).
+// Limited to GET/HEAD so other methods (e.g. POST /images/x) get the normal 404.
+app.use("/images", (req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+  const file = req.path.replace(/^\//, ""); // "/nothere.svg" -> "nothere.svg"
+  if (!file) return sendError(res, 404, "No image file specified, e.g. /images/maths.svg");
+  sendError(res, 404, `Image not found: ${file}`);
+});
+
+// Browser tab icon (browsers request /favicon.ico automatically).
+app.get("/favicon.ico", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "favicon.ico"), { maxAge: "1d" });
+});
 
 // ---------------------------------------------------------------------------
 // 3. Routes
