@@ -242,6 +242,48 @@ app.get("/lessons", async (req, res) => {
   res.json(lessons);
 });
 
+// GET /search?q=<text> - [Challenge] searches every lesson field at once.
+// e.g. /search?q=a finds lessons with "a" in topic or location (any case),
+//      /search?q=1 finds prices or spaces containing "1" (100, 110, 120 ...).
+// The search runs in the database: one $expr with $or over four $regexMatch
+// checks. Numbers are turned into text with $toString so they can be matched.
+const SEARCH_MAX_LENGTH = 50;
+
+// Put a backslash before every character that has a special meaning in a
+// regular expression, so the user's text is matched literally (e.g. "C++").
+function escapeRegex(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+app.get("/search", async (req, res) => {
+  const raw = req.query.q === undefined ? "" : req.query.q;
+  if (typeof raw !== "string") return sendError(res, 400, "Send one search text, e.g. /search?q=maths");
+  const text = raw.trim();
+  if (text.length > SEARCH_MAX_LENGTH) {
+    return sendError(res, 400, `Search text is too long (max ${SEARCH_MAX_LENGTH} characters)`);
+  }
+
+  res.set("Cache-Control", "no-store"); // results include live space counts, so never cache them
+
+  // Empty search = every lesson (same as GET /lessons)
+  if (text === "") return res.json(await collections.lesson.find({}).toArray());
+
+  const pattern = escapeRegex(text);
+  const matches = (input) => ({ $regexMatch: { input, regex: pattern, options: "i" } }); // "i" = ignore case
+  const query = {
+    $expr: {
+      $or: [
+        matches("$topic"),
+        matches("$location"),
+        matches({ $toString: "$price" }),
+        matches({ $toString: "$space" }),
+      ],
+    },
+  };
+  const lessons = await collections.lesson.find(query).toArray();
+  res.json(lessons);
+});
+
 // POST /orders - saves a new order to the "order" collection.
 // Body: { "name": "Samy Wanas", "phoneRegion": "GB", "phone": "07123456789",
 //         "items": [ { "lessonId": "<24-hex id>", "spaces": 2 } ] }
