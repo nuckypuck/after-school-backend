@@ -284,6 +284,36 @@ app.get("/search", async (req, res) => {
   res.json(lessons);
 });
 
+// GET /teachers - [Challenge] every teacher, sorted by last name then first name.
+// Used to fill the front-end's teacher dropdown.
+app.get("/teachers", async (req, res) => {
+  const teachers = await collections.teacher.find({}).sort({ lastName: 1, firstName: 1 }).toArray();
+  res.json(teachers);
+});
+
+// GET /teachers/:id/lessons - [Challenge] one teacher and all the lessons they teach.
+// Each teacher stores the _ids of their lessons (lessonIds), so I find the teacher
+// first, then fetch every lesson whose _id is in that list ($in).
+app.get("/teachers/:id/lessons", async (req, res) => {
+  const id = req.params.id;
+  if (!OBJECT_ID_PATTERN.test(id)) return sendError(res, 400, `Invalid teacher id: ${id}`);
+
+  const teacher = await collections.teacher.findOne({ _id: new ObjectId(id) });
+  if (!teacher) return sendError(res, 404, `Teacher not found: ${id}`);
+
+  const lessonIds = Array.isArray(teacher.lessonIds) ? teacher.lessonIds : [];
+  const found = await collections.lesson.find({ _id: { $in: lessonIds } }).toArray();
+
+  // $in doesn't promise any order, so put the lessons back in the teacher's own order.
+  const byId = new Map(found.map((lesson) => [lesson._id.toString(), lesson]));
+  const lessons = lessonIds.map((lessonId) => byId.get(lessonId.toString())).filter(Boolean);
+
+  res.json({
+    teacher: { _id: teacher._id, firstName: teacher.firstName, lastName: teacher.lastName },
+    lessons,
+  });
+});
+
 // POST /orders - saves a new order to the "order" collection.
 // Body: { "name": "Samy Wanas", "phoneRegion": "GB", "phone": "07123456789",
 //         "items": [ { "lessonId": "<24-hex id>", "spaces": 2 } ] }
