@@ -314,6 +314,36 @@ app.get("/teachers/:id/lessons", async (req, res) => {
   });
 });
 
+// GET /enrolment/:lessonid - [Challenge] how many spaces have been bought for a lesson.
+// Each order stores items: [{ lessonId, spaces }], so I add up "spaces" from every
+// item for this lesson across all orders, using an aggregation pipeline:
+//   $match  - keep only orders that contain this lesson
+//   $unwind - split each order into one document per item
+//   $match  - keep only the items for this lesson (an order can hold several lessons)
+//   $group  - add up their spaces into a single total
+// Reply: { lessonId, topic, enrolled, available } where "available" is simply the
+// lesson's current space value (it is not calculated from orders).
+app.get("/enrolment/:lessonid", async (req, res) => {
+  const id = req.params.lessonid;
+  if (!OBJECT_ID_PATTERN.test(id)) return sendError(res, 400, `Invalid lesson id: ${id}`);
+
+  const lessonId = new ObjectId(id);
+  const lesson = await collections.lesson.findOne({ _id: lessonId });
+  if (!lesson) return sendError(res, 404, `Lesson not found: ${id}`);
+
+  const result = await collections.order.aggregate([
+    { $match: { "items.lessonId": lessonId } },
+    { $unwind: "$items" },
+    { $match: { "items.lessonId": lessonId } },
+    { $group: { _id: null, enrolled: { $sum: "$items.spaces" } } },
+  ]).toArray();
+
+  // No orders for this lesson -> the pipeline returns nothing, so the total is 0.
+  const enrolled = result.length ? result[0].enrolled : 0;
+
+  res.json({ lessonId, topic: lesson.topic, enrolled, available: lesson.space });
+});
+
 // POST /orders - saves a new order to the "order" collection.
 // Body: { "name": "Samy Wanas", "phoneRegion": "GB", "phone": "07123456789",
 //         "items": [ { "lessonId": "<24-hex id>", "spaces": 2 } ] }
