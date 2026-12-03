@@ -296,6 +296,77 @@ app.post("/orders", async (req, res) => {
   res.status(201).json({ message: "Order submitted", orderId: result.insertedId, order: { _id: result.insertedId, ...order } });
 });
 
+// PUT /lessons/:id - updates any of a lesson's own fields to a new value.
+// e.g. PUT /lessons/<id>  { "space": 3 }   or   { "price": 95.5, "location": "Edgware" }
+// Only the fields sent are changed ($set). Anything that would cause a surprise
+// (unknown field, wrong type, missing image file) is rejected with a message.
+const LESSON_FIELDS = ["topic", "location", "price", "space", "image"];
+
+function validateLessonUpdate(body) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return { error: "Request body must be a JSON object (Content-Type: application/json)" };
+  }
+  const keys = Object.keys(body);
+  if (keys.length === 0) return { error: `Nothing to update. Send one or more of: ${LESSON_FIELDS.join(", ")}` };
+  if (keys.includes("_id")) return { error: "_id cannot be changed" };
+  const unknown = keys.filter((k) => !LESSON_FIELDS.includes(k));
+  if (unknown.length) return { error: `Unknown field(s): ${unknown.join(", ")}. Allowed: ${LESSON_FIELDS.join(", ")}` };
+
+  const updates = {};
+  for (const field of ["topic", "location"]) {
+    if (field in body) {
+      if (typeof body[field] !== "string") return { error: `${field} must be text` };
+      const cleaned = body[field].trim().replace(/\s+/g, " "); // remove outer spaces, collapse inner runs
+      if (cleaned === "") return { error: `${field} cannot be empty` };
+      updates[field] = cleaned;
+    }
+  }
+  if ("price" in body) {
+    const price = body.price;
+    const pence = Math.round(price * 100);
+    if (typeof price !== "number" || !Number.isFinite(price) || price < 0 || Math.abs(price * 100 - pence) > 1e-9) {
+      return { error: "price must be a number of 0 or more with at most 2 decimal places (pounds and pence)" };
+    }
+    updates.price = price;
+  }
+  if ("space" in body) {
+    if (!Number.isInteger(body.space) || body.space < 0) {
+      return { error: "space must be a whole number of 0 or more" };
+    }
+    updates.space = body.space;
+  }
+  if ("image" in body) {
+    const image = body.image;
+    // File name only (no folders), so it can't point outside the images folder.
+    if (typeof image !== "string" || !/^[A-Za-z0-9_-][A-Za-z0-9._-]*$/.test(image)) {
+      return { error: "image must be a file name such as maths.svg" };
+    }
+    const file = path.join(IMAGES_DIR, image);
+    if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
+      return { error: `Image file not found: ${image} (add it to public/images first)` };
+    }
+    updates.image = image;
+  }
+  return { value: updates };
+}
+
+app.put("/lessons/:id", async (req, res) => {
+  const id = req.params.id;
+  if (!OBJECT_ID_PATTERN.test(id)) return sendError(res, 400, `Invalid lesson id: ${id}`);
+
+  const check = validateLessonUpdate(req.body);
+  if (check.error) return sendError(res, 400, check.error);
+
+  const lesson = await collections.lesson.findOneAndUpdate(
+    { _id: new ObjectId(id) },
+    { $set: check.value },
+    { returnDocument: "after" } // give back the lesson as it is AFTER the update
+  );
+  if (!lesson) return sendError(res, 404, `Lesson not found: ${id}`);
+
+  res.json({ message: "Lesson updated", lesson });
+});
+
 // GET /countries - dialling codes and phone rules for the checkout's country box.
 // Includes the source and licence so the attribution travels with the data.
 // Browsers may cache it for 1 day because it rarely changes.
