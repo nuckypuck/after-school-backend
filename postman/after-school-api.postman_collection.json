@@ -1,0 +1,778 @@
+{
+  "info": {
+    "_postman_id": "4ed75a8b-61ba-4b03-b3fb-fd149d11bde0",
+    "name": "CST3144 After-School API",
+    "description": "CST3144 coursework (M00949455). Choose the 'Local' or 'Render' environment to switch servers. lessonId = Maths, teacherId = Mathew Matics (same IDs on both, because both use the same Atlas database).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60672669",
+    "_collection_link": "https://go.postman.co/collection/60672669-4ed75a8b-61ba-4b03-b3fb-fd149d11bde0?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Demo (brief A-C)",
+      "item": [
+        {
+          "name": "A. GET all lessons",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Response is JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+                  "const lessons = pm.response.json();",
+                  "pm.test(\"Returns an array of at least 10 lessons\", function () {",
+                  "    pm.expect(lessons).to.be.an(\"array\");",
+                  "    pm.expect(lessons.length).to.be.at.least(10);",
+                  "});",
+                  "pm.test(\"Each lesson has topic, location, price and space\", function () {",
+                  "    lessons.forEach(function (l) { pm.expect(l).to.include.all.keys(\"topic\", \"location\", \"price\", \"space\"); });",
+                  "});",
+                  "pm.test(\"CORS header allows the front-end\", function () { pm.response.to.have.header(\"Access-Control-Allow-Origin\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lessons"
+              ]
+            },
+            "description": "Brief A (1%): returns all lessons as JSON."
+          },
+          "response": []
+        },
+        {
+          "name": "B. POST new order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () { pm.response.to.have.status(201); });",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Order was saved with an id\", function () { pm.expect(body.orderId).to.be.a(\"string\").and.have.lengthOf(24); });",
+                  "pm.test(\"Saved order has the cleaned name, phone and totals\", function () {",
+                  "    pm.expect(body.order.name).to.eql(\"Samy Wanas\");",
+                  "    pm.expect(body.order.phone).to.eql(\"7123456789\");",
+                  "    pm.expect(body.order.phoneCountryCode).to.eql(\"44\");",
+                  "    pm.expect(body.order.spaces).to.eql(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Samy Wanas\",\n  \"phoneRegion\": \"GB\",\n  \"phone\": \"07123456789\",\n  \"items\": [\n    {\n      \"lessonId\": \"{{lessonId}}\",\n      \"spaces\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            },
+            "description": "Brief B (2%): saves a new order to the 'order' collection. Each send adds a real order, so the lesson's enrolment goes up."
+          },
+          "response": []
+        },
+        {
+          "name": "C. PUT set spaces to any number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"space was set to exactly the value sent\", function () {",
+                  "    const sent = JSON.parse(pm.request.body.raw);",
+                  "    pm.expect(pm.response.json().lesson.space).to.eql(sent.space);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"space\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/lessons/{{lessonId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lessons",
+                "{{lessonId}}"
+              ]
+            },
+            "description": "Brief C (2%): sets 'space' to any number (not just +1/-1)."
+          },
+          "response": []
+        },
+        {
+          "name": "C. PUT any attribute (price + location)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"price and location were updated\", function () {",
+                  "    const lesson = pm.response.json().lesson;",
+                  "    pm.expect(lesson.price).to.eql(99.5);",
+                  "    pm.expect(lesson.location).to.eql(\"Hendon Central\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 99.5,\n  \"location\": \"Hendon Central\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/lessons/{{lessonId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lessons",
+                "{{lessonId}}"
+              ]
+            },
+            "description": "Brief C: any attribute can be updated. Run 'C. PUT restore Maths' afterwards."
+          },
+          "response": []
+        },
+        {
+          "name": "C. PUT restore Maths",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Maths is back to £100 in Hendon\", function () {",
+                  "    const lesson = pm.response.json().lesson;",
+                  "    pm.expect(lesson.price).to.eql(100);",
+                  "    pm.expect(lesson.location).to.eql(\"Hendon\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 100,\n  \"location\": \"Hendon\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/lessons/{{lessonId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lessons",
+                "{{lessonId}}"
+              ]
+            },
+            "description": "Puts Maths back after the 'any attribute' demo."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Static images",
+      "item": [
+        {
+          "name": "Image that exists",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Response is an SVG image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"image/svg+xml\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/images/maths.svg",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "images",
+                "maths.svg"
+              ]
+            },
+            "description": "Static file middleware: returns the lesson image."
+          },
+          "response": []
+        },
+        {
+          "name": "Image that does not exist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Error message names the missing file\", function () { pm.expect(pm.response.json().error).to.include(\"nothere.svg\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/images/nothere.svg",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "images",
+                "nothere.svg"
+              ]
+            },
+            "description": "Static file middleware: error message when the image file doesn't exist."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Challenges",
+      "item": [
+        {
+          "name": "Search 'a' (all fields)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "const results = pm.response.json();",
+                  "pm.test(\"Returns an array\", function () { pm.expect(results).to.be.an(\"array\"); });",
+                  "pm.test(\"Every result contains the search text in topic, location, price or space\", function () {",
+                  "    const text = decodeURIComponent(pm.request.url.query.get(\"q\")).toLowerCase();",
+                  "    results.forEach(function (l) {",
+                  "        const fields = [l.topic, l.location, String(l.price), String(l.space)].map(function (v) { return String(v).toLowerCase(); });",
+                  "        pm.expect(fields.some(function (v) { return v.includes(text); }), l.topic).to.be.true;",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/search?q=a",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "a"
+                }
+              ]
+            },
+            "description": "Search challenge: searches topic, location, price and space at once, in the back-end."
+          },
+          "response": []
+        },
+        {
+          "name": "Search '1' (numbers)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "const results = pm.response.json();",
+                  "pm.test(\"Returns an array\", function () { pm.expect(results).to.be.an(\"array\"); });",
+                  "pm.test(\"Every result contains the search text in topic, location, price or space\", function () {",
+                  "    const text = decodeURIComponent(pm.request.url.query.get(\"q\")).toLowerCase();",
+                  "    results.forEach(function (l) {",
+                  "        const fields = [l.topic, l.location, String(l.price), String(l.space)].map(function (v) { return String(v).toLowerCase(); });",
+                  "        pm.expect(fields.some(function (v) { return v.includes(text); }), l.topic).to.be.true;",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/search?q=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Search challenge: numbers are matched as text (100, 110, 120 ...)."
+          },
+          "response": []
+        },
+        {
+          "name": "GET all teachers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "const teachers = pm.response.json();",
+                  "pm.test(\"Every teacher has a first name, last name and at least one lesson\", function () {",
+                  "    pm.expect(teachers).to.be.an(\"array\").that.is.not.empty;",
+                  "    teachers.forEach(function (t) {",
+                  "        pm.expect(t.firstName).to.be.a(\"string\");",
+                  "        pm.expect(t.lastName).to.be.a(\"string\");",
+                  "        pm.expect(t.lessonIds).to.be.an(\"array\").that.is.not.empty;",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teachers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teachers"
+              ]
+            },
+            "description": "Teachers challenge: list for the dropdown."
+          },
+          "response": []
+        },
+        {
+          "name": "GET one teacher's lessons",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Returns the teacher and their lessons\", function () {",
+                  "    pm.expect(body.teacher.firstName).to.eql(\"Mathew\");",
+                  "    pm.expect(body.lessons).to.be.an(\"array\").with.lengthOf(2);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teachers/{{teacherId}}/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teachers",
+                "{{teacherId}}",
+                "lessons"
+              ]
+            },
+            "description": "Teachers challenge: all lessons taught by one teacher."
+          },
+          "response": []
+        },
+        {
+          "name": "GET enrolment for a lesson",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Returns the number of spaces purchased\", function () {",
+                  "    pm.expect(body.enrolled).to.be.a(\"number\").and.to.be.at.least(0);",
+                  "    pm.expect(body.topic).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/enrolment/{{lessonId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "enrolment",
+                "{{lessonId}}"
+              ]
+            },
+            "description": "Enrolment challenge: total spaces purchased for the lesson across all orders."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Validation examples",
+      "item": [
+        {
+          "name": "POST rejected: lower-case name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Explains the capital-letter rule\", function () { pm.expect(pm.response.json().error).to.include(\"capital\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"samy wanas\",\n  \"phoneRegion\": \"GB\",\n  \"phone\": \"07123456789\",\n  \"items\": [\n    {\n      \"lessonId\": \"{{lessonId}}\",\n      \"spaces\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST rejected: not enough spaces",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409 Conflict\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Says how many spaces are left\", function () { pm.expect(pm.response.json().error).to.include(\"left\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Samy Wanas\",\n  \"phoneRegion\": \"GB\",\n  \"phone\": \"07123456789\",\n  \"items\": [\n    {\n      \"lessonId\": \"{{lessonId}}\",\n      \"spaces\": 99\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT rejected: unknown field",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Names the unknown field\", function () { pm.expect(pm.response.json().error).to.include(\"spcae\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"spcae\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/lessons/{{lessonId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lessons",
+                "{{lessonId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT rejected: image file missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Says the image file wasn't found\", function () { pm.expect(pm.response.json().error).to.include(\"not found\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image\": \"nothere.svg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/lessons/{{lessonId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lessons",
+                "{{lessonId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Other",
+      "item": [
+        {
+          "name": "Health check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Server reports ok\", function () { pm.expect(pm.response.json().status).to.eql(\"ok\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET countries (phone rules)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Returns all 245 countries with the licence\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.count).to.eql(245);",
+                  "    pm.expect(body.licence).to.include(\"Apache\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/countries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "countries"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "lessonId",
+      "value": "6b0ebadb4fd9f57f177e0db9"
+    },
+    {
+      "key": "teacherId",
+      "value": "6b0ebadb4fd9f57f177e0dc5"
+    }
+  ]
+}
