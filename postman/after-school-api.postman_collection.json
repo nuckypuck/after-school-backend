@@ -29,14 +29,21 @@
                   "pm.test(\"Each lesson has topic, location, price and space\", function () {",
                   "    lessons.forEach(function (l) { pm.expect(l).to.include.all.keys(\"topic\", \"location\", \"price\", \"space\"); });",
                   "});",
-                  "pm.test(\"CORS header allows the front-end\", function () { pm.response.to.have.header(\"Access-Control-Allow-Origin\"); });"
+                  "pm.test(\"CORS header allows the front-end\", () => {",
+                  "  pm.response.to.have.header(\"Access-Control-Allow-Origin\", \"https://nuckypuck.github.io\");",
+                  "});"
                 ]
               }
             }
           ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Origin",
+                "value": "https://nuckypuck.github.io"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/lessons",
               "host": [
