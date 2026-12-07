@@ -187,11 +187,21 @@ app.use((req, res, next) => {
 });
 
 // CORS: the front-end (GitHub Pages) and this API (Render) are different
-// origins, so the browser only lets fetch() read my responses if I say so.
-// TODO: once the front-end is live, replace "*" with the GitHub Pages origin,
-//       e.g. "https://nuckypuck.github.io", to allow only my own site.
+// origins, so the browser only lets fetch() read the responses if the API
+// says that origin is allowed. Only these sites are allowed:
+const ALLOWED_ORIGINS = [
+  "https://nuckypuck.github.io", // the live front-end on GitHub Pages
+  "http://127.0.0.1:5500",       // the front-end opened locally with Live Server
+  "http://localhost:5500",
+];
+// Any other site gets no Access-Control-Allow-Origin header, so its browser
+// blocks the response. (Postman and other non-browser tools aren't affected.)
 app.use((req, res, next) => {
-  res.set("Access-Control-Allow-Origin", "*");
+  const origin = req.get("Origin");
+  if (origin && ALLOWED_ORIGINS.includes(origin)) {
+    res.set("Access-Control-Allow-Origin", origin);
+  }
+  res.vary("Origin"); // the answer depends on the Origin, so caches must not mix them up
   res.set("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS");
   res.set("Access-Control-Allow-Headers", "Content-Type");
   res.set("Access-Control-Max-Age", "600"); // browser may reuse the preflight answer for 10 min
