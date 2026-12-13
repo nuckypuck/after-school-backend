@@ -1,4 +1,5 @@
 // scripts/build-countries.js
+// [AI-GENERATED] Country dialling code converter code is written by an LLM.
 // One-off converter: downloads Google's libphonenumber metadata (Apache-2.0)
 // and writes the parts I need to data/countries.json.
 //
@@ -79,3 +80,4 @@ build().catch((err) => {
   console.error("Build failed:", err.message);
   process.exit(1);
 });
+// [AI-GENERATED] end of build-countries.js.

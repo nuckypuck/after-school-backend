@@ -21,6 +21,7 @@ if (!MONGODB_URI) {
   process.exit(1);
 }
 
+// [AI-GENERATED] Country dialling code and phone check code are written by an LLM.
 // Country dialling codes and phone number rules (see scripts/build-countries.js).
 // Loaded once at start-up; if the file is missing or broken I stop here with a
 // clear message instead of failing later in the middle of an order.
@@ -33,6 +34,7 @@ try {
 }
 // Quick lookup by region code, e.g. countriesByRegion.GB -> { dialCode: "44", ... }
 const countriesByRegion = Object.fromEntries(countryData.countries.map((c) => [c.region, c]));
+// [AI-GENERATED] end of country data loading.
 
 // ---------------------------------------------------------------------------
 // 2. App and database client
@@ -74,6 +76,7 @@ function maskPhone(value) {
 // trimming/collapsing spaces in the name, and the cleaned name is sent back.
 // ---------------------------------------------------------------------------
 
+// [AI-GENERATED] Country dialling code and phone check code are written by an LLM.
 // Country names for messages, e.g. "GB" -> "United Kingdom" (built into Node).
 const regionNames = new Intl.DisplayNames(["en-GB"], { type: "region" });
 function countryLabel(country) {
@@ -81,6 +84,7 @@ function countryLabel(country) {
   try { name = regionNames.of(country.region) || name; } catch { /* keep the code */ }
   return `${name} (+${country.dialCode})`;
 }
+// [AI-GENERATED] end of country names.
 
 // Name rule: first + last name (middle names allowed), letters A-Z only,
 // each word starts with a capital, max 50 characters.
@@ -96,6 +100,7 @@ function validateName(raw) {
   return { value: name };
 }
 
+// [AI-GENERATED] Country dialling code and phone check code are written by an LLM.
 // Compiled phone patterns, created the first time each country is used.
 const phonePatternCache = new Map();
 function phonePatternFor(country) {
@@ -128,6 +133,7 @@ function validatePhone(regionRaw, phoneRaw) {
   }
   return { value: { phone: national, phoneCountryCode: country.dialCode, phoneRegion: country.region } };
 }
+// [AI-GENERATED] end of phone check.
 
 // Items rule: a non-empty list of { lessonId, spaces }, each lesson only once.
 const OBJECT_ID_PATTERN = /^[0-9a-fA-F]{24}$/;
@@ -479,6 +485,7 @@ app.put("/lessons/:id", async (req, res) => {
   res.json({ message: "Lesson updated", lesson });
 });
 
+// [AI-GENERATED] Country dialling code and phone check code are written by an LLM.
 // GET /countries - dialling codes and phone rules for the checkout's country box.
 // Includes the source and licence so the attribution travels with the data.
 // Browsers may cache it for 1 day because it rarely changes.
@@ -491,6 +498,7 @@ app.get("/countries", (req, res) => {
     countries: countryData.countries,
   });
 });
+// [AI-GENERATED] end of countries route.
 
 // ---------------------------------------------------------------------------
 // 4. Fallback handlers (must come AFTER all routes)
